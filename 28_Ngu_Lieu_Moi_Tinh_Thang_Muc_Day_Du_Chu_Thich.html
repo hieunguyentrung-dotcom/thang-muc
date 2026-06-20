@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mối tình<br>thằng Mực — Ngữ liệu Dịch thuật</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1A1208;
+    --paper: #F7F2E8;
+    --aged: #EDE5D0;
+    --crease: #D4C9B0;
+    --rust: #7B3F00;
+    --rust-light: #B5651D;
+    --gold: #9B7B2E;
+    --gold-light: #C9A84C;
+    --muted: #5C4F3A;
+    --accent: #2C4A6E;
+    --page-bg: #EAE0CC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--page-bg);
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(180,165,130,0.15) 27px, rgba(180,165,130,0.15) 28px);
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+  }
+
+  .page-wrapper { max-width: 780px; margin: 0 auto; }
+
+  .header-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 32px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--crease);
+  }
+  .source-badge {
+    font-family: 'Space Mono', monospace; font-size: 10px;
+    letter-spacing: 2px; color: var(--muted); text-transform: uppercase;
+  }
+  .source-badge span { color: var(--rust); font-weight: 700; }
+  .task-badge {
+    background: var(--rust); color: var(--paper);
+    font-family: 'Space Mono', monospace; font-size: 9px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 2px;
+  }
+
+  .story-card {
+    background: var(--paper); border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06), 4px 4px 0 var(--crease);
+    overflow: hidden; position: relative;
+  }
+  .story-card::before {
+    content: ''; position: absolute; left: 72px; top: 0; bottom: 0;
+    width: 1px; background: rgba(181,101,29,0.25); pointer-events: none;
+  }
+
+  .title-block {
+    padding: 48px 56px 36px 88px;
+    border-bottom: 1px solid var(--crease); position: relative;
+  }
+  .title-number {
+    position: absolute; left: 0; top: 48px; width: 72px;
+    font-family: 'Space Mono', monospace; font-size: 9px;
+    color: var(--rust-light); letter-spacing: 1px; text-transform: uppercase;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    height: 80px; display: flex; align-items: center; justify-content: center;
+  }
+  .story-title {
+    font-family: 'Playfair Display', serif; font-size: 40px;
+    font-weight: 900; color: var(--ink); line-height: 1.15;
+    letter-spacing: -0.5px; margin-bottom: 8px;
+  }
+  .story-subtitle {
+    font-size: 16px; font-style: italic; color: var(--muted);
+  }
+  .author-line {
+    margin-top: 16px; display: flex; align-items: center; gap: 12px;
+  }
+  .author-line::before {
+    content: ''; width: 32px; height: 1px; background: var(--gold);
+  }
+  .author-name {
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    color: var(--gold); letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  .story-body { padding: 36px 56px 44px 88px; }
+
+  .prose {
+    font-size: 18px; line-height: 1.9; color: var(--ink);
+    font-weight: 300; margin-bottom: 22px; text-align: justify;
+  }
+
+  .prose.opening::first-letter {
+    font-family: 'Playfair Display', serif; font-size: 72px;
+    font-weight: 900; float: left; line-height: 0.75;
+    margin-right: 8px; margin-top: 8px; color: var(--rust);
+  }
+
+  .scene-break {
+    text-align: center; color: var(--gold); font-size: 18px;
+    margin: 28px 0; letter-spacing: 12px;
+  }
+
+  .closing-prose {
+    font-size: 18px; line-height: 1.9; color: var(--ink);
+    font-weight: 300; margin-top: 24px; font-style: italic;
+    text-align: center; padding: 24px 32px;
+    border-top: 1px solid var(--crease);
+    border-bottom: 1px solid var(--crease);
+  }
+
+  .slang {
+    border-bottom: 1px dashed var(--rust-light);
+    color: var(--rust); cursor: help;
+  }
+
+  .page-footer {
+    margin-top: 32px; padding-top: 16px;
+    border-top: 1px solid var(--crease);
+    display: flex; justify-content: space-between;
+  }
+  .footer-text {
+    font-family: 'Space Mono', monospace; font-size: 9px;
+    color: var(--muted); letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <div class="header-meta">
+    <div class="source-badge">Ngữ liệu dịch thuật  ·  <span>Trích: Sài Gòn Bao Nhớ</span>  ·  Đàm Hà Phú</div>
+    <div class="task-badge">Phiếu Thực hành & Đánh giá</div>
+  </div>
+
+  <div class="story-card">
+
+    <div class="title-block">
+      <div class="title-number">Ngữ liệu</div>
+      <div class="story-title">Mối tình<br>thằng Mực</div>
+      <div class="story-subtitle">Truyện ngắn — Tình yêu lao động nghèo Sài Gòn</div>
+      <div class="author-line">
+        <div class="author-name">Đàm Hà Phú</div>
+      </div>
+    </div>
+
+    <div class="story-body">
+      <p class="prose opening">Không ai biết tên thiệt của nó, chỉ kêu bằng thằng Mực, thằng Mực đã hai tám tuổi, gần đến <span class="slang" title="thành ngữ Hán Việt: 30 tuổi nên tự lập (trích Luận Ngữ)"><span class="slang" title="thành ngữ Hán Việt: 30 tuổi nên tự lập (trích Luận Ngữ)">tam thập nhi lập</span></span> mà chưa có mối tình <span class="slang" title="có sẵn, dắt theo bên mình (thường nói về kinh nghiệm, tài sản)"><span class="slang" title="có sẵn, dắt theo bên mình (thường nói về kinh nghiệm, tài sản)">lận lưng</span></span>, hỏi nó mầy có thương ai không, nó cười ha hả, nói có chớ có chớ, nhưng mà thương để bụng, đặng rồi đi ca cho ngọt giọng thôi, chớ ai mà thèm thương em anh Hai. Thằng Mực quê miệt Cà Mau, nó lên Sài Gòn hơn chục năm, theo một anh trong xóm làm <span class="slang" title="phụ xe tải, người phụ giúp tài xế bốc dỡ hàng"><span class="slang" title="phụ xe tải, người phụ giúp tài xế bốc dỡ hàng">lơ xe</span></span> tải, chuyên chở nước đá, nói lơ xe nghe cho nó <span class="slang" title="có vẻ hoành tráng, đông vui, rôm rả hơn thực tế"><span class="slang" title="có vẻ hoành tráng, đông vui, rôm rả hơn thực tế">xôm tụ</span></span> chớ thực ra thằng Mực chỉ làm công việc vác nước đá từ nhà bộ lên xe, vác nước đá trên xe xuống xe giao cho quán cà phê, nhà hàng, vậy thôi, rảnh rỗi nó cũng tập lái xe nhưng mà chưa có bằng. Làm nghề lao động nên thằng Mực rắn chắc, đen trũi, hàm răng sáng bóng, nụ cười hiền lành, mỗi tội nó nghèo quá.</p>
+
+      <p class="prose">Hỏi sao kêu tên Mực, nó nói ông nội nó kêu vậy, bị dân miền biển mà, hồi nhỏ nó <span class="slang" title="đen rất đậm, đen sạm"><span class="slang" title="đen rất đậm, đen sạm">đen thùi</span></span> như con chó mực, chạy <span class="slang" title="đi chập chững, bước đi không vững (thường tả trẻ con)"><span class="slang" title="đi chập chững, bước đi không vững (thường tả trẻ con)">lẫm chẫm</span></span> ngoài bãi chờ ghe của ba nó về, dân tình kêu chết tên Mực. Lớn chút nữa, lúc nó có ba đứa em nhỏ thì cha nó đi biển rồi không bao giờ trở về trong cơn bão số năm, kêu bằng <span class="slang" title="cơn bão số 5 năm 1997, gây thiệt hại nặng nề cho ngư dân miền Tây Nam Bộ"><span class="slang" title="cơn bão số 5 năm 1997, gây thiệt hại nặng nề cho ngư dân miền Tây Nam Bộ">bão Linda</span></span> đó anh Hai, nhà cửa bị bão cuốn hết, má nó muốn điên dại luôn, ông nội nói đời mày khổ quá, đen như mực thiệt. Rồi ông nội nó cũng cất được lại cái nhà, đưa mấy má con nó về ở, được mấy năm thì ông nội nó cũng chết, nó đành bỏ học, cùng với má nó thành lao động chính, nuôi mấy đứa em ăn học tiếp.</p>
+
+      <p class="prose">Thằng Mực nói, em làm nhiêu tiền gửi về quê phụ má, má em giờ già đau bệnh triền miên, mấy đứa em cũng lớn cũng biết chuyện, bữa đi học bữa đi làm nên cũng đỡ lo rồi, có con em gái kế học kế toán ra mà giờ làm lương còn thua em đi <span class="slang" title="phụ xe tải, người phụ giúp tài xế bốc dỡ hàng">lơ xe</span>, rồi lấy chồng đẻ con nên cũng hổng có dư tiền cho má, chủ yếu em lo, thành ra coi vậy chớ có đâu dư đồng nào mà tính chuyện bồ bịch anh Hai. Cũng may thằng Mực hiền lành nên ai cũng thương, nhứt là mấy cô mấy chú chủ hàng, đi giao nước đá người ta cho ly cà phê, mấy điếu thuốc, thi thoảng cho cái áo cái quần mới mua bận hổng vừa hay cho năm ba chục tiền ăn cơm, có người cho tờ vé số chiều dò <span class="slang" title="sai hoàn toàn, không trúng"><span class="slang" title="sai hoàn toàn, không trúng">trật lất</span></span> mà cũng vui.</p>
+
+      <div class="scene-break">· · ·</div>
+
+      <p class="prose">Mới đây hỏi nó, mẩy nói thiệt coi giờ mầy đang thương ai, nó cười một hồi rồi nói nó thương con nhỏ kia, tạm kêu bằng con Gái, con Gái phụ bán cà phê ở chỗ nó hay giao nước đá bên quận 8. Con Gái là cháu kêu bà chủ quán bằng cô, quê đâu ngoài miệt ngoài, ngoài Quảng đó anh Hai, nghe vậy thôi em có đi đâu tới ngoài mà biết. Con Gái cũng có cảm tình với Mực, hai đứa có nhắn tin qua lại cả tháng trời, nhưng mà chưa có đi chơi chưa có hẹn hò gì hết, chỉ là chòng ghẹo qua lại.</p>
+
+      <p class="prose">Đùng cái thằng Mực bị đổ oan. Bữa đó nó vác bao nước đá vô quán rồi hổng chịu đi ra liền mà đứng nói chuyện với con Gái một hồi, lát sau bà chủ quán kêu mất cái điện thoại mười mấy triệu, mới để trên bàn lúc thằng Mực đứng đó, quán vắng, thằng Mực không lấy thì ai vô đây, hổng lẽ ma lấy. Bà chủ quán kêu anh chủ xe vô chửi sa sả, nói từ rày đừng ghé đây nữa, vậy là mất luôn mối đó, mất luôn cả tháng tiền hàng, anh chủ xe nói thằng Mực thôi bỏ đi, tao biết mầy không lấy, nhưng mà xui xẻo phải chịu, coi như tai nạn thôi, ai biết được.</p>
+
+      <div class="scene-break">· · ·</div>
+
+      <p class="prose">Bữa sau gặp nó, nói anh Hai chỉ em cái này chút, chỉ em cách cài <span class="slang" title="Facebook (phiên âm tiếng Việt)"><span class="slang" title="Facebook (phiên âm tiếng Việt)">phây búc</span></span> vô điện thoại đi anh Hai, ớn thần hông, <span class="slang" title="phụ xe tải, người phụ giúp tài xế bốc dỡ hàng">lơ xe</span> mà bày đặt mậy, nó cười nói hổng có, tại bị đuổi nên hông có gặp con Gái thường, nhớ quá mới mua cái điện thoại này hết triệu rưỡi bạc, nghe nói cái phây búc, cái ngày nào cũng nhìn thấy nhau, nói chuyện với nhau mà hổng tốn nhiều tiền, ừ, chỉ mầy luôn, được cái thằng Mực ít học chớ hiểu lẹ, chỉ chút biết liền, có điều nó đọc được mà viết <span class="slang" title="rất tệ, rất kém"><span class="slang" title="rất tệ, rất kém">dở ẹc</span></span>, nửa tháng trời nó mới viết một câu cho ra hồn mà cũng năm bảy lỗi chánh tả. Sau nó đưa hình con Gái cho coi, thấy cũng được, mặt mũi sáng sủa, người hơi thấp nhưng mà nhìn dễ thương, mới chọc nó, ê mầy, có <span class="slang" title="bạn gái, người yêu (tiếng lóng)"><span class="slang" title="bạn gái, người yêu (tiếng lóng)">ghệ</span></span> đẹp ráng giữ nghe, nó cười <span class="slang" title="vui sướng, hớn hở ra mặt"><span class="slang" title="vui sướng, hớn hở ra mặt">hớn hớn</span></span>.</p>
+
+      <div class="scene-break">· · ·</div>
+
+      <p class="prose">Rồi thằng Mực cũng được minh oan, bà chủ quán gọi cho anh chủ xe, nói bắt được ăn trộm rồi, là con nhỏ chạy bàn làm chung với con Gái, bị khách vô uống cà phê mất thêm cái điện thoại nữa, bà chủ quán để ý mới lục đồ nó, bắt tại trận, nó nhận là hồi đó nó <span class="slang" title="ăn cắp, lấy trộm (tiếng lóng)"><span class="slang" title="ăn cắp, lấy trộm (tiếng lóng)">chôm</span></span> điện thoại bả chớ hổng phải thằng Mực. Bà chủ quán kêu lên xin lỗi, nói tui thiệt mang tội quá, cho tui trả tiền hàng rồi kêu chở hàng lại như cũ, cho thằng Mực với con Gái <span class="slang" title="cách nói ví von hai người yêu nhau như đôi chim <span class="slang" title="cách nói ví von hai người yêu nhau như đôi chim én nhạn">én nhạn</span>">én nhạn</span> gặp nhau, rảnh rỗi còn cho tiền hai đứa đi chơi, vô Đồng Diều chơi thôi.</p>
+
+      <div class="scene-break">· · ·</div>
+
+      <p class="closing-prose">Sáng nay gặp thằng Mực chở con Gái, nó nói qua tuần rảnh đi ăn đám cưới em nghe anh Hai, giỡn thiệt mậy,<br>nói thiệt, cũng hổng có tiền làm đám nhưng mà mỗi người cho một chút nên coi như có cái đám cưới,<br>cũng đãi người quen với bà con thôi anh Hai, bà chủ quán nói cho tiền trang điểm áo cưới album chụp hình,<br>do em bả có cái tiệm áo cưới gần đó, rồi cưới xong chủ quán cho hai đứa ở cái phòng trên gác của quán luôn,<br>đỡ tốn tiền nhà trọ, anh chủ xe cho hai chục triệu mua sắm đồ lễ và đãi cơm dưới Cà Mau,<br>chị chủ nhà hàng bên Đồng Diều nói đãi mười bàn chỉ tính tiền chợ thôi,<br>tiền nhà hàng, tiền phục vụ coi như mấy anh em góp một tay, bia thì có vựa bia quen lấy giá vốn,<br>nước đá <span class="slang" title="kho chứa nước đá — chú thích trong bản gốc"><span class="slang" title="kho chứa nước đá — chú thích trong bản gốc">đề bộ</span></span> tặng mười bao, mấy anh tài xế xe du lịch quen hứa cho mượn xe đưa dâu về tới Cà Mau, chỉ đổ tiền xăng thôi...<br>Thằng Mực kể một thôi một hồi, nói em mừng quá anh Hai,<br>bàn tay gân guốc cầm chặt bàn tay nhỏ nhắn của con Gái,<br>nụ cười trắng bóc trên gương mặt đen sạm, như mực, của nó.</p>
+
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <div class="footer-text">Trích: Đàm Hà Phú — Sài Gòn Bao Nhớ  ·  Ngữ liệu phi chính thức — Tình yêu giản dị</div>
+    <div class="footer-text">House (1997) TQA  ·  COPES (Winne & Hadwin, 1998)</div>
+  </div>
+
+</div>
+</body>
+</html>
